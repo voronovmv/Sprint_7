@@ -1,10 +1,14 @@
 import requests
 import pytest
+import allure
+
 from data.data import BASE_URL, CREATE_ORDER
+from data.order_data import ORDER_BODY
 
 
 class TestCreateOrder:
 
+    @allure.title("Создание заказа с разными вариантами цвета возвращает track")
     @pytest.mark.parametrize("color", [
         ["BLACK"],
         ["GREY"],
@@ -12,17 +16,8 @@ class TestCreateOrder:
         []
     ])
     def test_create_order_with_different_colors_returns_track(self, color):
-        payload = {
-            "firstName": "Макс",
-            "lastName": "Тест",
-            "address": "Москва",
-            "metroStation": 1,
-            "phone": "+79999999999",
-            "rentTime": 3,
-            "deliveryDate": "2026-03-20",
-            "comment": "тест",
-            "color": color
-        }
+        payload = ORDER_BODY.copy()
+        payload["color"] = color
 
         response = requests.post(BASE_URL + CREATE_ORDER, json=payload)
 
